@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "RouteLink 默认权限：核心窗口与事件能力（自定义命令默认可调用）",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

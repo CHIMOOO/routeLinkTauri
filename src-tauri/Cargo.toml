@@ -1,0 +1,27 @@
+[package]
+name = "route-link-tauri"
+version = "2.0.0"
+description = "RouteLink - VPN 路由管理工具 (Tauri 2 可视化版)"
+authors = ["fizzlycode"]
+edition = "2021"
+
+# 库 + 二进制：Tauri 2 推荐结构，便于移动端复用与单元测试
+[lib]
+name = "route_link_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+encoding_rs = "0.8"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
